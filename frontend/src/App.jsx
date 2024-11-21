@@ -10,24 +10,33 @@ import MyOrders from "./pages/MyOrders/MyOrders";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Verify from "./pages/Verify/Verify";
-
-import Chatbot from "react-chatbot-kit";
-import "react-chatbot-kit/build/main.css";
-
-import config from "./chatbot/chatbotConfig";
-import MessageParser from "./chatbot/MessageParser";
-import ActionProvider from "./chatbot/ActionProvider";
+import Aboutus from "./pages/About Us/Aboutus";
+import Chat from "./pages/Chatbot/Chatbot";
+import Privacypolicy from "./pages/PrivacyPolicy/Privacypolicy";
+import Data from "./pages/Data/Data";
 
 const App = () => {
+  const [showLogin, setShowLogin] = useState(false);
+
   return (
-    <div className="App">
-      <h1>Restaurant App</h1>
-      <Chatbot
-        config={config}
-        messageParser={MessageParser}
-        actionProvider={ActionProvider}
-      />
-    </div>
+    <>
+      <ToastContainer />
+      {showLogin ? <LoginPopup setShowLogin={setShowLogin} /> : <></>}
+      <div className="app">
+        <Navbar setShowLogin={setShowLogin} />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/order" element={<PlaceOrder />} />
+          <Route path="/myorders" element={<MyOrders />} />
+          <Route path="/verify" element={<Verify />} />
+          <Route path="/aboutUs" element={<Aboutus />} />
+          <Route path="/privacypolicy" element={<Privacypolicy />} />
+          <Route path="/data" element={<Data />} />
+        </Routes>
+      </div>
+      <Footer />
+    </>
   );
 };
 
